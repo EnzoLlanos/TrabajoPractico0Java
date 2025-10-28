@@ -3,16 +3,18 @@ import java.util.Scanner;
 
 public class Carrera {
     private String nombre;
-    private Materias[] materias;
-    private Estudiantes[] estudiantes;
+    private ArrayList<Materias> materias;
+    private ArrayList<Estudiantes> estudiantes;
     Scanner scan = new Scanner(System.in);
+    public static Materias materias1= new Materias();
     public Carrera(){
 
     }
-    public Carrera(String nombre, Materias[] materias, Estudiantes[] estudiantes){
+    public Carrera(String nombre, ArrayList<Materias> materias, ArrayList<Estudiantes> estudiantes){
         this.nombre= nombre;
-        this.materias= materias;
-        this.estudiantes =estudiantes;
+        this.estudiantes= new ArrayList<>(estudiantes);
+        this.materias=new ArrayList<>(materias);
+
     }
     //set|get nombre
     public String getNombre(){
@@ -25,29 +27,67 @@ public class Carrera {
 
     //set|get materias
 
-    public Materias[] getMaterias() {
+    public ArrayList<Materias> getMaterias() {
         return materias;
     }
 
-    public void setMaterias(Materias[] materias) {
+    public void setMaterias(ArrayList<Materias> materias) {
         this.materias = materias;
     }
 
     //set|get estudiantes
 
-    public Estudiantes[] getEstudiantes() {
+
+    public ArrayList<Estudiantes> getEstudiantes() {
         return estudiantes;
     }
 
-    public void setEstudiantes(Estudiantes[] estudiantes) {
+    public void setEstudiantes(ArrayList<Estudiantes> estudiantes) {
         this.estudiantes = estudiantes;
     }
-    //new estudiante
+
+    //Crear Carrera
+public Carrera crearCarrera(){
+        int bandera =0;
+        int cantMaterias;
+        String nombre;
+
+        //Nombre
+        do {
+            if (bandera==1){
+                System.out.println("Error, valor no valido");
+            }
+            System.out.println("Ingrese el nombre de la carrera");
+            nombre=scan.nextLine();
+        }while (nombre == null || nombre.isBlank());
+
+        do {
+            System.out.println("Ingrese la cantidad de masterias de la carrera");
+            cantMaterias= scan.nextInt();
+        }while (cantMaterias==0);
+        //Materias
+        for (int i =0; i<cantMaterias; i++){
+            materias.add(materias1.agregarMaterias());
+        }
+        return new Carrera();
+}
+    //Editar Carrera
+    public void editarCarrera(){
+        System.out.println("Error, Funcion aun no implementada");
+        return;
+    }
+    //Eliminar a una Carrera
+    public void eliminarCarrera(){
+        System.out.println("Error, Funcion aun no implementada");
+        return;
+    }
+//New Estudiante
     public Estudiantes crearEstudiante(){
         int bandera=0;
         String nombre, apellido, carrera;
         double promedio;
         int edad;
+        ArrayList<Materias>materias=new ArrayList<>();
         //nombre
         do{
             if (bandera==1){
@@ -99,18 +139,13 @@ public class Carrera {
                 salir=1;
             }
         }while (salir==0);
-        promedio=calcularPromedio(notas);
+        Estudiantes estudiante= new Estudiantes();
+        promedio= estudiante.calcularPromedio(notas);
+        Materias nuevaMateria = estudiante.agregarMaterias();
+        materias.add(nuevaMateria);
 
-        return new Estudiantes(nombre,apellido,edad,carrera,promedio);
+        return new Estudiantes(nombre,apellido,edad,carrera,promedio, materias);
     }
-    public double calcularPromedio(ArrayList<Integer>notas){
-        double promedio;
-        int suma = 0;
-        for(int num : notas){
-            suma+=num;
-        }
-        promedio= (double) suma/ notas.size();
-        return promedio;
-    }
+
 }
 

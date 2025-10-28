@@ -8,12 +8,12 @@ public class Estudiantes {
     private String carrera;
     private double promedio;
     private ArrayList<Materias>materias;
-    //private Materias[] materias;
     Scanner scan = new Scanner(System.in);
 
     //contructor sin parametros
-    public Estudiantes(String nombre, String apellido, int edad, String carrera, double promedio){
+    public Estudiantes(){
     }
+
     //constructor con parametros
     public Estudiantes(String nombre, String apellido, int edad, String carrera, double promedio, ArrayList<Materias> materias){
         this.nombre= nombre;
@@ -79,7 +79,17 @@ public class Estudiantes {
             this.promedio = promedio;
         }else System.out.println("❌ Error el promedio debe estar entre 0 y 10");
     }
-     //new estudiante
+    //set|get Materias
+
+    public ArrayList<Materias> getMaterias() {
+        return materias;
+    }
+
+    public void setMaterias(ArrayList<Materias> materias) {
+        this.materias = materias;
+    }
+
+    //New Estudiante
     public Estudiantes crearEstudiante(){
         int bandera=0;
         String nombre, apellido, carrera;
@@ -138,10 +148,11 @@ public class Estudiantes {
             }
         }while (salir==0);
         promedio=calcularPromedio(notas);
-        materias=agregarMaterias();
-
-        return new Estudiantes(nombre,apellido,edad,carrera,promedio);
+        Materias nuevaMateria = agregarMaterias();
+        materias.add(nuevaMateria);
+        return new Estudiantes(nombre,apellido,edad,carrera,promedio, materias);
     }
+//Calcular Promedio
     public double calcularPromedio(ArrayList<Integer>notas){
     double promedio;
     int suma = 0;
@@ -151,6 +162,7 @@ public class Estudiantes {
     promedio= (double) suma/ notas.size();
     return promedio;
     }
+//Agregar Materias
     public Materias agregarMaterias(){
     String nomMateria;
     String codigo;
@@ -197,6 +209,14 @@ public class Estudiantes {
 
     return new Materias(nomMateria,codigo,credito,calificacion);
     }
-
-
+//Editar Estudiante
+    public void editarEstudiante(){
+        System.out.println("Error, Funcion aun no implementada");
+        return;
+    }
+//Eliminar a un Estudiante
+    public void eliminarEstudiante(){
+        System.out.println("Error, Funcion aun no implementada");
+        return;
+    }
 }
